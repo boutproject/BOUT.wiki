@@ -2,32 +2,40 @@ h1. Is the new version of BOUT++ ready?
 
 Yes; the new version is pretty stable now, and the examples compile and run. To get a copy run:
 
-git clone git://github.com/bendudson/BOUT.git
+```
+git clone git://github.com/boutproject/BOUT.git
+```
 
 and see how it differs from your current version. Probably the most
 noticeable changes are:
 
 1. You no longer need to create a second variable like F_Ni to store the
 time-derivative: If you have a derivative Ni then the time derivative is
-ddt(Ni) which is handled automagically. The equations now look like
+@ddt(Ni)@ which is handled automagically. The equations now look like
 
+```
 ddt(rho) -= vE_Grad(rho, phi);
+```
 
 2. The communication: You no longer need to create a Communicator object
 then run it later. Instead, you can just call mesh->communicate with one or
 more fields as argument e.g.
 
+```
 mesh->communicate(jpar);
+```
 
 If you want to communicate lots of variables then the old functionality is
-now done by creating a FieldGroup, adding fields to it then calling
-mesh->communicate with the FieldGroup object.
+now done by creating a @FieldGroup@, adding fields to it then calling
+@mesh->communicate@ with the @FieldGroup@ object.
 
 3. The boundary conditions are now handled completely differently. You'll
 see in the BOUT.inp file that the boundaries are now specified by strings
 like
 
+```
 bndry_all = relax(neumann)
+```
 
 which produces a boundary which relaxes to a Neumann condition. If you want
 to just write your own custom boundary conditions then that's still fine
@@ -66,5 +74,4 @@ What this means is that the normalisation used for lengths, time etc. depend on 
 the equations coded up in the physics_run() function. Each example simulation *should* document the normalisations
 used, either in a manual or the source code. Currently this is a little patchy, but improving.
 
-Common choices are to normalise to the ion cyclotron frequency wci (2fluid.cpp and cousins), or to an Alfven time
-(Length scale / Alfven speed)
+Common choices are to normalise to the ion cyclotron frequency wci (2fluid.cpp and cousins), or to an Alfven time (Length scale / Alfven speed)
