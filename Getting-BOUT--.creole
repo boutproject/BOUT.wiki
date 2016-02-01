@@ -3,7 +3,7 @@
 To check out from github you don't need to set up an account or anything. Just run
 
 ```console
-$ git clone git://github.com/bendudson/BOUT.git
+$ git clone git://github.com/boutproject/BOUT.git
 ```
 
 = Contributing to BOUT++ =
@@ -25,7 +25,7 @@ In order to "push" changes you've made onto the server, you need to generate an 
 After all of that, you will need to check out a copy using ssh:
 
 ```console
-$ git clone git@github.com:bendudson/BOUT.git
+$ git clone git@github.com:boutproject/BOUT.git
 ```
 
 **(no need to add your username)**. 
